@@ -1,0 +1,10 @@
+project "Broken Example"
+
+container api {
+  image "python:3.12"
+  port 99999
+  replicas 0
+}
+
+service worker
+deploy api

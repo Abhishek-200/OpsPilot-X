@@ -1,0 +1,25 @@
+project "Production"
+
+server web1 {
+  os ubuntu
+  ip "10.0.1.10"
+}
+
+container api {
+  image "python:3.12"
+  port 8000
+  replicas 3
+  env APP_ENV: "production"
+  depends_on [redis]
+}
+
+container redis {
+  image "redis:7"
+  port 6379
+}
+
+network backend
+volume db-data
+
+service api
+deploy api

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opspilot-x"
+version = "0.1.0"
+description = "AI-powered DevOps Domain Specific Language and compiler"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "rich==13.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.2.0",
+    "pytest-cov==5.0.0",
+]
+
+[project.scripts]
+opspilot = "opspilot.runtime.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["opspilot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
